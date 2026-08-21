@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diet Chart Form - Editable</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi&display=swap');
+        body { 
+            font-family: 'Tiro Devanagari Hindi', 'Arial Unicode MS', sans-serif; 
+            background: #f4f7f6; 
+            margin: 0; 
+            padding: 20px; 
+        }
+        .app-container {
+            max-width: 850px;
+            margin: 0 auto;
+        }
+        #capture {
+            background: white;
+            padding: 40px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+            color: #111;
+            border: 1px solid #ccc;
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 15px;
+            font-weight: bold;
+            border-bottom: 2px solid #555;
+            padding-bottom: 5px;
+            margin-bottom: 15px;
+            color: #333;
+        }
+        .title-section {
+            text-align: center;
+            margin-bottom: 25px;
+            position: relative;
+        }
+        .title-section h1 {
+            margin: 5px 0;
+            font-size: 46px;
+            color: #2c3e50;
+            font-weight: 900;
+            letter-spacing: 1px;
+        }
+        .title-section h2 {
+            margin: 5px 0;
+            font-size: 18px;
+            font-weight: bold;
+            color: #444;
+        }
+        .title-section p {
+            margin: 3px 0;
+            font-size: 16px;
+            font-weight: bold;
+            color: #333;
+        }
+        .patient-info {
+            display: flex;
+            justify-content: space-between;
+            font-size: 18px;
+            font-weight: bold;
+            margin: 25px 0;
+        }
+        .blank {
+            display: inline-block;
+            border-bottom: 1px dashed #000;
+            min-width: 150px;
+            outline: none;
+            padding: 0 5px;
+            color: #0056b3;
+        }
+        .section-title {
+            text-align: center;
+            margin: 35px 0 20px;
+        }
+        .section-title span {
+            background: #2c3e50;
+            color: white;
+            padding: 6px 30px;
+            border-radius: 25px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+        .diet-list {
+            font-size: 17px;
+            line-height: 1.8;
+            font-weight: bold;
+        }
+        .diet-list p {
+            margin: 12px 0;
+        }
+        .sankalp-box {
+            margin-top: 30px;
+            font-size: 16px;
+            line-height: 1.6;
+            font-weight: bold;
+            text-align: justify;
+        }
+        .footer {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 60px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        #controls {
+            text-align: center;
+            margin: 20px 0 30px;
+        }
+        .btn-generate {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 20px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: 0.3s;
+        }
+        .btn-generate:hover { background: #218838; }
+        #output {
+            display: none;
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        
+        .logo-placeholder {
+            width: 85px;
+            height: 85px;
+            border-radius: 50%;
+            border: 2px solid #2c3e50;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            position: absolute;
+            left: 10px;
+            top: 10px;
+            background: #fff;
+            color: #555;
+            font-weight: bold;
+        }
+        
+        /* Highlight focus style for blanks */
+        .blank:focus {
+            background-color: #eef5ff;
+            border-bottom: 2px solid #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <div id="controls">
+            <div style="background:#fff3cd; color:#856404; padding:15px; border-radius:8px; text-align:left; font-size: 16px; margin-bottom: 20px; border: 1px solid #ffeeba;">
+                <b style="font-size:18px;">उपयोग के निर्देश:</b><br>
+                1. फॉर्म में जहाँ-जहाँ बिंदु (....) हैं, वहाँ क्लिक करें और मरीज़ की जानकारी टाइप करें।<br>
+                2. आहार चिकित्सा के विकल्पों में आप किसी भी शब्द पर क्लिक करके उसे बदल सकते हैं, या जो लागू न हो उसे डिलीट कर सकते हैं।<br>
+                3. पूरा भरने के बाद नीचे दिए गए हरे रंग के <b>'Generate JPG Image'</b> बटन को दबाएं।<br>
+                4. यह आपके पेशेंट के नाम और तारिख के अनुसार अपने आप JPG फाइल बनाकर दे देगा।
+            </div>
+            <button class="btn-generate" onclick="generateJPG()">🖼️ Generate JPG Image</button>
+        </div>
+
+        <div id="output"></div>
+
+        <div id="capture">
+            <div class="header">
+                <div>Reg. No. : 233/16 dt 28-07-16</div>
+                <div>Mob.: 7753832359, 8960717780</div>
+            </div>
+            
+            <div class="title-section">
+                <div class="logo-placeholder">लोगो</div>
+                <h1>योग आरोग्य केंद्र</h1>
+                <h2>(उनके लिए जो स्वस्थ व निरोग जीवन जीना चाहते हैं)</h2>
+                <p>बैंक आफ बड़ौदा, कालीमन्दिर, पाण्डेयपुर-वाराणसी</p>
+                <p>Email : yogarogyakendra@gmail.com</p>
+            </div>
+
+            <div class="patient-info">
+                <div>नाम: <span id="pName" class="blank" contenteditable="true" style="min-width: 350px;"></span></div>
+                <div>मो0 : <span id="pMob" class="blank" contenteditable="true" style="min-width: 180px;"></span></div>
+            </div>
+
+            <div class="section-title">
+                <span>आहार चिकित्सा</span>
+            </div>
+
+            <div class="diet-list" contenteditable="true" style="outline: none;">
+                <p><b>उठते ही</b> - सादा गुनगुना पानी/नीबू गुनगुना पानी/पानी + सेंधा नमक + TTK</p>
+                <p><b>आधे घंटे बाद</b> - पेय/लहसुन का रस 1 चम्मच/धनिया पानी/मुनक्का पानी/अमरुद/सेब/पपीता/काढ़ा/ <span class="blank" style="min-width: 150px;"></span></p>
+                <p><b>नाश्ता</b> - अंकुरित (चना, मूंग, गेहूँ,आजवायन)+ मौसम्बी/दूध/अमरुद/सेब/संतरा/करेला/लौकी+(टमाटर+पालक+मूली)/ <span class="blank" style="min-width: 150px;"></span></p>
+                <p><b>भोजन से पहले</b> - फ्रुट्स सलाद/कच्ची सब्जी का सलाद/ <span class="blank" style="min-width: 150px;"></span></p>
+                <p><b>भोजन</b> - दलिया+रोटी+सब्जी+सलाद+चटनी(नारियल/धनियाँ)+दाल <span class="blank" style="min-width: 150px;"></span></p>
+                <p><b>भोजन के बाद</b> - छाछ/1 कप गर्म नीबू पानी/ <span class="blank" style="min-width: 150px;"></span></p>
+                <p><b>शाम</b> - सूप (पालक+टमाटर+मूली <span class="blank" style="min-width: 100px;"></span> )/दूध/गाजर/लौकी/अनार/मौसम्बी/संतरा/अन्नास/टमाटर+पालक+मूली/भूजा अन्न (चना+गेहूँ+मक्का+बादाम)</p>
+                <p><b>भोजन से पहले</b> - फ्रुट्स सलाद/कच्ची सब्जी का सलाद/ <span class="blank" style="min-width: 150px;"></span></p>
+                <p><b>रात्रि</b> - रोटी/दलिया+सब्जी+सलाद+ <span class="blank" style="min-width: 150px;"></span></p>
+                <p><b>भोजन के बाद</b> - छाछ/1 कप गर्म नीबू पानी/ <span class="blank" style="min-width: 150px;"></span></p>
+                <p><b>सोते समय</b> - पेय/नीबू पानी/ दूध+मुनक्का/फल(अमरुद/सेब)/सूप(पालक+टमाटर+मूली....)</p>
+                <p><b>अन्य</b> <span class="blank" style="min-width: 600px;"></span></p>
+            </div>
+
+            <div class="section-title">
+                <span>संकल्प - पत्र</span>
+            </div>
+
+            <div class="sankalp-box" contenteditable="true" style="outline: none;">
+                <p>मैं संकल्प लेता/लेती हूँ कि योग/प्राकृतिक चिकित्सा को स्वास्थ साधना मानकर करूंगा/करूंगी। चिकित्सा के दौरान-</p>
+                <p>1. प्रतिदिन नियम पूर्वक आऊंगा/आऊंगी। 2. आहार चिकित्सा का कठोरता से पालन करूंगा/करूंगी। 3. प्रतिदिन 8-12 गिलास पानी अवश्य ग्रहण करूंगा/करूंगी। 4. समय से सोऊंगा (रात्रि 8 से 10 के बीच) व ब्रह्ममुहूर्त में जाऊंगा/जाऊंगी। 5. अधिक से अधिक समय स्वाध्याय व गायत्री मंत्र लेखन करूंगा/करूंगी। 6. आंशिक मौन का पालन करूंगा/करूंगी। 7. नित्य सुबह व शाम शौच कर्म करूंगा/करूंगी। 8. नित्य आत्म बोध व तत्व बोध की साधन करूंगा/करूंगी। 9. चिकित्सक द्वारा बताये गए निर्देशों का अक्षरशः पालन करूंगा/करूंगी। 10. उत्पन्न लक्षणों को धैर्य पूर्वक स्वीकार करूंगा/करूंगी।</p>
+            </div>
+
+            <div class="footer">
+                <div>दिनांक : <span id="pDate" class="blank" contenteditable="true" style="min-width: 150px;"></span></div>
+                <div>हस्ताक्षर</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function generateJPG() {
+            const captureDiv = document.getElementById('capture');
+            const controlsDiv = document.getElementById('controls');
+            const outputDiv = document.getElementById('output');
+            
+            // Get patient name and sanitize it for filename
+            let name = document.getElementById('pName').innerText.trim();
+            name = name.replace(/[^a-zA-Z0-9ऀ-ॿ\s]/g, "").replace(/\s+/g, "_");
+            if(!name) name = "Patient";
+            
+            // Get date and sanitize it for filename
+            let dateStr = document.getElementById('pDate').innerText.trim();
+            dateStr = dateStr.replace(/[^a-zA-Z0-9\s\-]/g, "").replace(/\s+/g, "_");
+            
+            // If date is empty, use today's date
+            if(!dateStr) {
+                const today = new Date();
+                dateStr = today.getDate() + "-" + (today.getMonth() + 1) + "-" + today.getFullYear();
+            }
+            
+            const filename = name + "_" + dateStr + ".jpg";
+
+            // Make the UI look cleaner for the screenshot by removing dashed borders
+            const blanks = document.querySelectorAll('.blank');
+            blanks.forEach(el => {
+                el.dataset.origBorder = el.style.borderBottom;
+                el.style.borderBottom = 'none';
+            });
+
+            html2canvas(captureDiv, { 
+                scale: 2, // High resolution
+                useCORS: true, 
+                backgroundColor: '#ffffff' 
+            }).then(canvas => {
+                const dataUrl = canvas.toDataURL('image/jpeg', 0.95);
+                
+                // Restore borders so it can be edited again
+                blanks.forEach(el => {
+                    el.style.borderBottom = '1px dashed #000';
+                });
+                
+                outputDiv.innerHTML = `
+                    <h2 style="color:#28a745; margin-top:0;">✓ इमेज तैयार है!</h2>
+                    <div style="background:#e9ecef; padding:15px; border-radius:8px; margin-bottom:20px; text-align:left;">
+                        <p style="margin:5px 0; font-size:16px;">
+                            📱 <b>WhatsApp (Mobile) के लिए:</b> नीचे दी गई इमेज पर अपनी उंगली दबाए रखें (Long Press) और "Share image" चुनकर WhatsApp पर भेजें।
+                        </p>
+                        <p style="margin:5px 0; font-size:16px;">
+                            💻 <b>Computer के लिए:</b> नीचे दिए गए नीले बटन पर क्लिक करके सीधे डाउनलोड करें।
+                        </p>
+                    </div>
+                    
+                    <a id="dl-link" href="${dataUrl}" download="${filename}" style="display:inline-block; background:#007bff; color:white; padding:12px 25px; text-decoration:none; border-radius:5px; font-weight:bold; font-size: 18px; margin-bottom:15px;">
+                        ⬇️ Download JPG File
+                    </a>
+                    &nbsp;&nbsp;
+                    <button onclick="resetForm()" style="background: #6c757d; color:white; border:none; padding: 12px 20px; font-size: 16px; border-radius:5px; cursor:pointer;">
+                        ✏️ Edit Again (फिर से एडिट करें)
+                    </button>
+                    
+                    <hr style="margin:30px 0; border:1px solid #ddd;">
+                    <p style="color:#666; font-weight:bold;">Pre-view (नीचे दी गई इमेज शेयर करें)</p>
+                    <img src="${dataUrl}" style="max-width: 100%; border: 1px solid #ccc; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+                `;
+                
+                captureDiv.style.display = 'none';
+                controlsDiv.style.display = 'none';
+                outputDiv.style.display = 'block';
+            });
+        }
+
+        function resetForm() {
+            document.getElementById('capture').style.display = 'block';
+            document.getElementById('controls').style.display = 'block';
+            document.getElementById('output').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
