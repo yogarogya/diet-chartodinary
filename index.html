@@ -1,9 +1,9 @@
-<!DOCTYPE html>
+html_content = """<!DOCTYPE html>
 <html lang="hi">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Diet Chart Form - Editable</title>
+    <title>Diet Chart Form - Editable with Checkboxes</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi&display=swap');
@@ -93,6 +93,13 @@
         .diet-list p {
             margin: 12px 0;
         }
+        .cb-item {
+            transform: scale(1.3);
+            margin-right: 4px;
+            margin-left: 2px;
+            cursor: pointer;
+            vertical-align: middle;
+        }
         .sankalp-box {
             margin-top: 30px;
             font-size: 16px;
@@ -133,23 +140,6 @@
             text-align: center;
         }
         
-        .logo-placeholder {
-            width: 85px;
-            height: 85px;
-            border-radius: 50%;
-            border: 2px solid #2c3e50;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 12px;
-            position: absolute;
-            left: 10px;
-            top: 10px;
-            background: #fff;
-            color: #555;
-            font-weight: bold;
-        }
-        
         /* Highlight focus style for blanks */
         .blank:focus {
             background-color: #eef5ff;
@@ -163,9 +153,9 @@
             <div style="background:#fff3cd; color:#856404; padding:15px; border-radius:8px; text-align:left; font-size: 16px; margin-bottom: 20px; border: 1px solid #ffeeba;">
                 <b style="font-size:18px;">उपयोग के निर्देश:</b><br>
                 1. फॉर्म में जहाँ-जहाँ बिंदु (....) हैं, वहाँ क्लिक करें और मरीज़ की जानकारी टाइप करें।<br>
-                2. आहार चिकित्सा के विकल्पों में आप किसी भी शब्द पर क्लिक करके उसे बदल सकते हैं, या जो लागू न हो उसे डिलीट कर सकते हैं।<br>
-                3. पूरा भरने के बाद नीचे दिए गए हरे रंग के <b>'Generate JPG Image'</b> बटन को दबाएं।<br>
-                4. यह आपके पेशेंट के नाम और तारिख के अनुसार अपने आप JPG फाइल बनाकर दे देगा।
+                2. जो डाइट लेनी है, उसके आगे बने <b>चेक बॉक्स (☑) पर टिक करें</b>।<br>
+                3. आहार चिकित्सा के विकल्पों में आप किसी भी शब्द पर क्लिक करके उसे बदल सकते हैं, या जो लागू न हो उसे डिलीट कर सकते हैं।<br>
+                4. पूरा भरने के बाद नीचे दिए गए हरे रंग के <b>'Generate JPG Image'</b> बटन को दबाएं।
             </div>
             <button class="btn-generate" onclick="generateJPG()">🖼️ Generate JPG Image</button>
         </div>
@@ -179,7 +169,6 @@
             </div>
             
             <div class="title-section">
-                <div class="logo-placeholder">लोगो</div>
                 <h1>योग आरोग्य केंद्र</h1>
                 <h2>(उनके लिए जो स्वस्थ व निरोग जीवन जीना चाहते हैं)</h2>
                 <p>बैंक आफ बड़ौदा, कालीमन्दिर, पाण्डेयपुर-वाराणसी</p>
@@ -196,17 +185,17 @@
             </div>
 
             <div class="diet-list" contenteditable="true" style="outline: none;">
-                <p><b>उठते ही</b> - सादा गुनगुना पानी/नीबू गुनगुना पानी/पानी + सेंधा नमक + TTK</p>
-                <p><b>आधे घंटे बाद</b> - पेय/लहसुन का रस 1 चम्मच/धनिया पानी/मुनक्का पानी/अमरुद/सेब/पपीता/काढ़ा/ <span class="blank" style="min-width: 150px;"></span></p>
-                <p><b>नाश्ता</b> - अंकुरित (चना, मूंग, गेहूँ,आजवायन)+ मौसम्बी/दूध/अमरुद/सेब/संतरा/करेला/लौकी+(टमाटर+पालक+मूली)/ <span class="blank" style="min-width: 150px;"></span></p>
-                <p><b>भोजन से पहले</b> - फ्रुट्स सलाद/कच्ची सब्जी का सलाद/ <span class="blank" style="min-width: 150px;"></span></p>
-                <p><b>भोजन</b> - दलिया+रोटी+सब्जी+सलाद+चटनी(नारियल/धनियाँ)+दाल <span class="blank" style="min-width: 150px;"></span></p>
-                <p><b>भोजन के बाद</b> - छाछ/1 कप गर्म नीबू पानी/ <span class="blank" style="min-width: 150px;"></span></p>
-                <p><b>शाम</b> - सूप (पालक+टमाटर+मूली <span class="blank" style="min-width: 100px;"></span> )/दूध/गाजर/लौकी/अनार/मौसम्बी/संतरा/अन्नास/टमाटर+पालक+मूली/भूजा अन्न (चना+गेहूँ+मक्का+बादाम)</p>
-                <p><b>भोजन से पहले</b> - फ्रुट्स सलाद/कच्ची सब्जी का सलाद/ <span class="blank" style="min-width: 150px;"></span></p>
-                <p><b>रात्रि</b> - रोटी/दलिया+सब्जी+सलाद+ <span class="blank" style="min-width: 150px;"></span></p>
-                <p><b>भोजन के बाद</b> - छाछ/1 कप गर्म नीबू पानी/ <span class="blank" style="min-width: 150px;"></span></p>
-                <p><b>सोते समय</b> - पेय/नीबू पानी/ दूध+मुनक्का/फल(अमरुद/सेब)/सूप(पालक+टमाटर+मूली....)</p>
+                <p><b>उठते ही</b> - <input type="checkbox" class="cb-item" contenteditable="false"> सादा गुनगुना पानी / <input type="checkbox" class="cb-item" contenteditable="false"> नीबू गुनगुना पानी / <input type="checkbox" class="cb-item" contenteditable="false"> पानी + सेंधा नमक + TTK</p>
+                <p><b>आधे घंटे बाद</b> - <input type="checkbox" class="cb-item" contenteditable="false"> पेय / <input type="checkbox" class="cb-item" contenteditable="false"> लहसुन का रस 1 चम्मच / <input type="checkbox" class="cb-item" contenteditable="false"> धनिया पानी / <input type="checkbox" class="cb-item" contenteditable="false"> मुनक्का पानी / <input type="checkbox" class="cb-item" contenteditable="false"> अमरुद / <input type="checkbox" class="cb-item" contenteditable="false"> सेब / <input type="checkbox" class="cb-item" contenteditable="false"> पपीता / <input type="checkbox" class="cb-item" contenteditable="false"> काढ़ा / <span class="blank" style="min-width: 150px;"></span></p>
+                <p><b>नाश्ता</b> - <input type="checkbox" class="cb-item" contenteditable="false"> अंकुरित (चना, मूंग, गेहूँ,आजवायन)+ मौसम्बी / <input type="checkbox" class="cb-item" contenteditable="false"> दूध / <input type="checkbox" class="cb-item" contenteditable="false"> अमरुद / <input type="checkbox" class="cb-item" contenteditable="false"> सेब / <input type="checkbox" class="cb-item" contenteditable="false"> संतरा / <input type="checkbox" class="cb-item" contenteditable="false"> करेला / <input type="checkbox" class="cb-item" contenteditable="false"> लौकी+(टमाटर+पालक+मूली) / <span class="blank" style="min-width: 150px;"></span></p>
+                <p><b>भोजन से पहले</b> - <input type="checkbox" class="cb-item" contenteditable="false"> फ्रुट्स सलाद / <input type="checkbox" class="cb-item" contenteditable="false"> कच्ची सब्जी का सलाद / <span class="blank" style="min-width: 150px;"></span></p>
+                <p><b>भोजन</b> - <input type="checkbox" class="cb-item" contenteditable="false"> दलिया+रोटी+सब्जी+सलाद+चटनी(नारियल/धनियाँ)+दाल <span class="blank" style="min-width: 150px;"></span></p>
+                <p><b>भोजन के बाद</b> - <input type="checkbox" class="cb-item" contenteditable="false"> छाछ / <input type="checkbox" class="cb-item" contenteditable="false"> 1 कप गर्म नीबू पानी / <span class="blank" style="min-width: 150px;"></span></p>
+                <p><b>शाम</b> - <input type="checkbox" class="cb-item" contenteditable="false"> सूप (पालक+टमाटर+मूली <span class="blank" style="min-width: 100px;"></span> ) / <input type="checkbox" class="cb-item" contenteditable="false"> दूध / <input type="checkbox" class="cb-item" contenteditable="false"> गाजर / <input type="checkbox" class="cb-item" contenteditable="false"> लौकी / <input type="checkbox" class="cb-item" contenteditable="false"> अनार / <input type="checkbox" class="cb-item" contenteditable="false"> मौसम्बी / <input type="checkbox" class="cb-item" contenteditable="false"> संतरा / <input type="checkbox" class="cb-item" contenteditable="false"> अन्नास / <input type="checkbox" class="cb-item" contenteditable="false"> टमाटर+पालक+मूली / <input type="checkbox" class="cb-item" contenteditable="false"> भूजा अन्न (चना+गेहूँ+मक्का+बादाम)</p>
+                <p><b>भोजन से पहले</b> - <input type="checkbox" class="cb-item" contenteditable="false"> फ्रुट्स सलाद / <input type="checkbox" class="cb-item" contenteditable="false"> कच्ची सब्जी का सलाद / <span class="blank" style="min-width: 150px;"></span></p>
+                <p><b>रात्रि</b> - <input type="checkbox" class="cb-item" contenteditable="false"> रोटी / <input type="checkbox" class="cb-item" contenteditable="false"> दलिया+सब्जी+सलाद+ <span class="blank" style="min-width: 150px;"></span></p>
+                <p><b>भोजन के बाद</b> - <input type="checkbox" class="cb-item" contenteditable="false"> छाछ / <input type="checkbox" class="cb-item" contenteditable="false"> 1 कप गर्म नीबू पानी / <span class="blank" style="min-width: 150px;"></span></p>
+                <p><b>सोते समय</b> - <input type="checkbox" class="cb-item" contenteditable="false"> पेय / <input type="checkbox" class="cb-item" contenteditable="false"> नीबू पानी / <input type="checkbox" class="cb-item" contenteditable="false"> दूध+मुनक्का / <input type="checkbox" class="cb-item" contenteditable="false"> फल(अमरुद/सेब) / <input type="checkbox" class="cb-item" contenteditable="false"> सूप(पालक+टमाटर+मूली....)</p>
                 <p><b>अन्य</b> <span class="blank" style="min-width: 600px;"></span></p>
             </div>
 
@@ -234,7 +223,7 @@
             
             // Get patient name and sanitize it for filename
             let name = document.getElementById('pName').innerText.trim();
-            name = name.replace(/[^a-zA-Z0-9ऀ-ॿ\s]/g, "").replace(/\s+/g, "_");
+            name = name.replace(/[^a-zA-Z0-9\u0900-\u097F\s]/g, "").replace(/\s+/g, "_");
             if(!name) name = "Patient";
             
             // Get date and sanitize it for filename
@@ -306,3 +295,10 @@
     </script>
 </body>
 </html>
+"""
+
+with open("Editable_Diet_Chart_v3.html", "w", encoding="utf-8") as f:
+    f.write(html_content)
+    
+print("File saved as Editable_Diet_Chart_v3.html")
+
